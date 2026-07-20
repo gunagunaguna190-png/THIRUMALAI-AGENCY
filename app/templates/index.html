@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Upload documents</h2>
+  <form action="/verify" method="post" enctype="multipart/form-data">
+    <label>Pick List PDF<input type="file" name="pick_list" accept="application/pdf" required></label>
+    <label>GST Invoice PDF<input type="file" name="gst_invoice" accept="application/pdf" required></label>
+    <button type="submit">Verify</button>
+  </form>
+</section>
+<section class="card">
+  <div class="section-header">
+    <h2>Verification history</h2>
+    <div><a href="/export/excel">Export Excel</a> <a href="/export/pdf">Export PDF</a></div>
+  </div>
+  <table>
+    <thead><tr><th>ID</th><th>Pick List</th><th>GST Invoice</th><th>Status</th><th>Created</th></tr></thead>
+    <tbody>
+      {% for row in rows %}
+      <tr><td>{{ row.id }}</td><td>{{ row.pick_list_filename }}</td><td>{{ row.invoice_filename }}</td><td>{{ row.status }}</td><td>{{ row.created_at }}</td></tr>
+      {% else %}
+      <tr><td colspan="5">No verifications yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>THIRUMALAI AGENCY</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='styles.css') }}">
+  </head>
+  <body>
+    <header class="site-header">
+      <p class="eyebrow">THIRUMALAI AGENCY</p>
+      <h1>Hero Genuine Parts</h1>
+      <p class="subtitle">Pick List &amp; GST Invoice Verification System</p>
+    </header>
+    <main class="container">
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>
